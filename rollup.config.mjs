@@ -1,4 +1,6 @@
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 
 // Extends the build from @mendix/pluggable-widgets-tools, which passes its configs in as `configDefaultConfig`.
 //
@@ -17,8 +19,20 @@ const useXSpreadsheetPrebuiltCss = {
     }
 };
 
+// The tools copy LICENSE into the package with a glob built from a Windows path, which finds nothing there. Copy it
+// ourselves before their writeBundle step zips dist/tmp/widgets into the .mpk.
+const widgetRoot = fileURLToPath(new URL(".", import.meta.url));
+const copyLicense = {
+    name: "x-spreadsheet-license",
+    writeBundle() {
+        const outDir = `${widgetRoot}dist/tmp/widgets`;
+        mkdirSync(outDir, { recursive: true });
+        if (existsSync(`${widgetRoot}LICENSE`)) copyFileSync(`${widgetRoot}LICENSE`, `${outDir}/LICENSE`);
+    }
+};
+
 export default args =>
     args.configDefaultConfig.map(config => ({
         ...config,
-        plugins: [useXSpreadsheetPrebuiltCss, ...config.plugins]
+        plugins: [useXSpreadsheetPrebuiltCss, copyLicense, ...config.plugins]
     }));

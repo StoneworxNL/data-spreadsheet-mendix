@@ -624,6 +624,24 @@ export function readChart(xml, theme) {
             .map(ax => (children(ax, "axId")[0] || { getAttribute: () => "" }).getAttribute("val"))
     );
 
+    // Each value axis' own number format (c:numFmt). sourceLinked="1" means "use the data's format", which the
+    // chart then takes from the first series on that axis.
+    const valueAxes = {};
+    children(plotArea, "valAx").forEach(ax => {
+        const id = (children(ax, "axId")[0] || { getAttribute: () => "" }).getAttribute("val");
+        const pos = (children(ax, "axPos")[0] || { getAttribute: () => "l" }).getAttribute("val");
+        const numFmt = children(ax, "numFmt")[0];
+        const linked = !numFmt || numFmt.getAttribute("sourceLinked") === "1";
+        valueAxes[id] = { pos, formatCode: linked ? null : numFmt.getAttribute("formatCode") || null };
+    });
+    // A plot's value axis: the vertical one when it has two (scatter), else its only one
+    const valueAxisOf = plotEl => {
+        const axes = children(plotEl, "axId")
+            .map(ax => valueAxes[ax.getAttribute("val")])
+            .filter(Boolean);
+        return axes.find(ax => ax.pos === "l" || ax.pos === "r") || axes[0] || null;
+    };
+
     const plots = [];
     Array.from(plotArea.children).forEach(plotEl => {
         const type = PLOT_TYPES[plotEl.localName];
@@ -640,6 +658,7 @@ export function readChart(xml, theme) {
             scatterStyle: val("scatterStyle"),
             holeSize: Number(val("holeSize")) || 50,
             secondary: children(plotEl, "axId").some(ax => secondaryAxes.has(ax.getAttribute("val"))),
+            axisFormat: (valueAxisOf(plotEl) || {}).formatCode || null,
             labels: readLabels(children(plotEl, "dLbls")[0]),
             series: children(plotEl, "ser").map(ser => readSeries(ser, theme))
         });

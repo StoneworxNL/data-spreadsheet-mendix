@@ -450,8 +450,15 @@ export function buildChartConfig(chart, resolve, colors) {
         const values = read(series.name, false).filter(v => v != null && v !== "");
         return values.length ? values.join(" ") : `Series${i + 1}`;
     };
-    const valueFormat = (plots[0].series[0].values && plots[0].series[0].values.formatCode) || null;
-    const format = value => formatNumber(value, valueFormat);
+    // Each value axis has its own number format: the axis' numFmt, or the first series on it when that's linked
+    const formatOfPlot = plot => plot.axisFormat || (plot.series[0].values && plot.series[0].values.formatCode) || null;
+    const primaryPlot = plots.find(plot => !plot.secondary) || main;
+    const secondaryPlot = plots.find(plot => plot.secondary);
+    const primaryFormat = formatOfPlot(primaryPlot);
+    const secondaryFormat = secondaryPlot ? formatOfPlot(secondaryPlot) : primaryFormat;
+    const format = value => formatNumber(value, primaryFormat);
+    const formatSecondary = value => formatNumber(value, secondaryFormat);
+    const formatFor = dataset => (dataset.yAxisID === "y1" || dataset.xAxisID === "y1" ? formatSecondary : format);
 
     let labels = [];
     const datasets = [];
@@ -588,8 +595,10 @@ export function buildChartConfig(chart, resolve, colors) {
         scales[horizontal ? "x" : "y"] = axis(horizontal ? "b" : "l", true);
         if (hasSecondary) {
             // Excel's secondary value axis, on the right (on top for horizontal bars)
+            const secondaryAxis = axis("r", true);
             scales.y1 = {
-                ...axis("r", true),
+                ...secondaryAxis,
+                ticks: { ...secondaryAxis.ticks, callback: formatSecondary },
                 stacked: false,
                 axis: horizontal ? "x" : "y",
                 position: horizontal ? "top" : "right",
@@ -601,7 +610,7 @@ export function buildChartConfig(chart, resolve, colors) {
     const chartjs = {
         type,
         data: { labels: type === "scatter" ? undefined : labels, datasets },
-        plugins: [dataLabels(format, main.grouping === "percentStacked")],
+        plugins: [dataLabels(formatFor, main.grouping === "percentStacked")],
         options: {
             responsive: true,
             maintainAspectRatio: false,
@@ -629,7 +638,9 @@ export function buildChartConfig(chart, resolve, colors) {
                                     : ctx.parsed.y;
                             const prefix = isRound ? ctx.label : ctx.dataset.label;
                             return `${prefix}: ${
-                                main.grouping === "percentStacked" ? Math.round(value * 1000) / 10 + "%" : format(value)
+                                main.grouping === "percentStacked"
+                                    ? Math.round(value * 1000) / 10 + "%"
+                                    : formatFor(ctx.dataset)(value)
                             }`;
                         }
                     }
@@ -685,7 +696,7 @@ function addTrendlines(datasets, series, dataset, name, isScatter) {
 }
 
 // Data labels as Excel shows them (value, percentage, category), for datasets with xsLabels
-function dataLabels(format, percentStacked) {
+function dataLabels(formatFor, percentStacked) {
     return {
         id: "xsDataLabels",
         afterDatasetsDraw(chartInstance) {
@@ -696,6 +707,7 @@ function dataLabels(format, percentStacked) {
                 if (!shown || meta.hidden) return;
                 const total = dataset.data.reduce((sum, v) => sum + (typeof v === "number" ? Math.abs(v) : 0), 0);
                 const round = meta.type === "pie" || meta.type === "doughnut";
+                const format = formatFor(dataset);
                 ctx.save();
                 ctx.font = "11px Calibri, Carlito, Arial, sans-serif";
                 ctx.textAlign = "center";
