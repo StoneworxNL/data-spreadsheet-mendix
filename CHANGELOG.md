@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0
+## 2.0.0 - 2026-12-02
 
 Requires Mendix 11 (Pluggable Widgets Tools 11, React 19).
 
