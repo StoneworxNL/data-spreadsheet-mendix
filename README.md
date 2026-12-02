@@ -49,15 +49,23 @@ data directly from your Mendix web app. Current features include:
 
 Taken from the [demo app](https://x-spreadsheet-demo-sandbox.mxapps.io/index.html).
 
+**Home.** The demo app's start page, with an operations dashboard workbook open in the widget.
+
+<img alt="Demo home page with the operations dashboard spreadsheet" src="images/screenshots/home.png" width="900"/>
+
+**Live demos.** One card per demo, each opening a workbook made in Excel.
+
+<img alt="Grid of demo cards on the home page" src="images/screenshots/home-demos.png" width="900"/>
+
 **Styling and charts.** A read-only sales report with merged headers, number formats, frozen rows, and the workbook's
 column and pie charts placed where Excel put them.
 
 <img alt="Sales report with Excel styling, a column chart and a pie chart" src="images/screenshots/styling-and-charts.png" width="900"/>
 
-**Live charts.** The same report in edit mode. Change a quarter and the SUM totals, shares and charts update as you
-type.
+**Formulas and pictures.** An operations dashboard whose tiles, formula gallery and combo chart recalculate in the
+browser, with a trendline, a percentage axis and a picture from the file.
 
-<img alt="Editable sales report with the toolbar and charts" src="images/screenshots/live-charts.png" width="900"/>
+<img alt="Operations dashboard with formula results, a combo chart and a picture" src="images/screenshots/formulas-and-pictures.png" width="900"/>
 
 **Cell formatting.** Fonts, fills, borders, wrapped text, strikethrough, a hidden column and a bar chart, all read from
 the file.
@@ -68,9 +76,27 @@ the file.
 
 <img alt="Editable contact list with Save and Download buttons" src="images/screenshots/edit-and-save.png" width="900"/>
 
+**Live charts.** The same report in edit mode. Change a quarter and the SUM totals, shares and charts update as you
+type.
+
+<img alt="Editable sales report with the toolbar and charts" src="images/screenshots/live-charts.png" width="900"/>
+
+**Save options.** Two ways to save side by side: directly to the database, or through the file property with an After
+Save action.
+
+<img alt="Two editable contact lists with different save buttons" src="images/screenshots/save-options.png" width="900"/>
+
 **Wide sheets.** A sensor log with many columns and a frozen first column and header row.
 
 <img alt="Wide sensor log with a frozen timestamp column" src="images/screenshots/wide-sheets.png" width="900"/>
+
+**Export options.** The same sheet downloaded as .xlsx, .xlsb or .csv, picked by the Book Type setting.
+
+<img alt="Tabs for xlsx, xlsb and csv above the sales report" src="images/screenshots/export-options.png" width="900"/>
+
+**Set it up.** The four steps to add the widget to your own app.
+
+<img alt="Setup guide with four steps" src="images/screenshots/set-it-up.png" width="900"/>
 
 ## Usage
 
