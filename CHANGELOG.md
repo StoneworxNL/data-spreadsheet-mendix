@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0
+## 2.0.0 - 2026-12-02
 
 Requires Mendix 11 (Pluggable Widgets Tools 11, React 19).
 
@@ -11,7 +11,8 @@ Requires Mendix 11 (Pluggable Widgets Tools 11, React 19).
 -   Charts (column, bar, line, area, pie, doughnut, scatter, radar) and pictures drawn over the grid, updated live, and
     kept in saved .xlsx/.xlsm files.
 -   Height property; the widget follows its container and applies its class and style.
--   Studio Pro: design-mode preview, checks, help link.
+-   Studio Pro: Design mode shows a spreadsheet as it looks in the app; Structure mode a compact box with the
+    settings. Checks and a help link.
 -   Formula engine (fast-formula-parser): about 280 Excel functions, recalculated as you edit.
 -   Charts: data labels, secondary axes, trendlines; charts move with inserted and deleted rows and columns, and clicks
     reach the cells below them.
