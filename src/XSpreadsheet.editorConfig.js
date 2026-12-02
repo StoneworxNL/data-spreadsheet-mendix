@@ -48,34 +48,26 @@ export function check(values) {
 }
 
 /**
- * Design-mode preview: a small grid with the widget's settings.
+ * Structure mode preview: a compact box with the widget's name and settings. Design mode draws the full spreadsheet
+ * (XSpreadsheet.editorPreview.jsx).
  *
  * @param {object} values
  * @returns {object}
  */
 export function getPreview(values) {
-    const cell = (text, bold) => ({
-        type: "Container",
-        borders: true,
-        borderWidth: 1,
-        padding: 4,
-        children: [{ type: "Text", content: text, fontSize: 8, bold: Boolean(bold) }]
-    });
-    const row = (cells, bold) => ({ type: "RowLayout", columnSize: "grow", children: cells.map(c => cell(c, bold)) });
     const mode = values.editable ? "Editable" : "View only";
     const buttons = [values.editable && values.isShowSave ? "Save" : null, values.isShowDownload ? "Download" : null]
         .filter(Boolean)
         .join(" · ");
+    const height = values.height > 0 ? `${values.height}px high` : null;
     return {
         type: "Container",
         borders: true,
+        borderRadius: 2,
         padding: 8,
         children: [
-            { type: "Text", content: `Data Spreadsheet: ${mode}${buttons ? ` · ${buttons}` : ""}`, bold: true },
-            row(["", "A", "B", "C", "D"], true),
-            row(["1", "", "", "", ""]),
-            row(["2", "", "", "", ""]),
-            row(["3", "", "", "", ""])
+            { type: "Text", content: "Data Spreadsheet", bold: true },
+            { type: "Text", content: [mode, buttons, height].filter(Boolean).join(" · "), fontSize: 8 }
         ]
     };
 }
