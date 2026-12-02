@@ -103,7 +103,6 @@ the file.
 ## Demo project
 
 -   [Mendix app running on the cloud](https://x-spreadsheet-demo-sandbox.mxapps.io/index.html)
--   [Mendix demo module (.mpk)](demo/)
 -   [Marketplace widget](https://marketplace.mendix.com/link/component/237438)
 <!-- - [Mendix demo scss (.scss)](https://github.com/joaodelopes/block-note-mendix/blob/main/demo/demo.scss) -->
 

@@ -13,3 +13,6 @@ dist/coverage/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Demo module lives in the demo app, not here
+/demo/
