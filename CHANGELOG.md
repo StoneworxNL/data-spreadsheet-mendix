@@ -29,6 +29,13 @@ Requires Mendix 11 (Pluggable Widgets Tools 11, React 19).
 -   `xlsx` 0.20.3 (fixes GHSA-4r6h-8v6p-xvw6 and GHSA-5pgg-2g8v-p4x9).
 -   The Type export option is deprecated.
 -   Styles are written by the widget itself; xlsx-js-style (a second SheetJS copy) is no longer bundled.
+-   The .mpk includes LICENSE on every OS (the build didn't add it on Windows).
+-   LICENSE copyright line: Copyright (c) 2025-2026 Stoneworx.
+
+### Fixed
+
+-   A chart's secondary value axis uses its own number format (e.g. percentages next to a currency axis) instead of
+    the primary series' format (#6).
 
 ### Security
 
