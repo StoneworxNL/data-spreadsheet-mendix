@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.1 - Unreleased
+
+Dependency update. Requires Mendix 11, like 2.0.0. Building it needs Node 22.20 or later.
+
+### Changed
+
+-   `chart.js` 4.6.4, with fixes to how charts are drawn (axis ticks and labels, fills, tooltips).
+
+### Security
+
+-   Build and test packages updated, which clears all their known vulnerabilities.
+-   `minimist`, `node-fetch` and `tmp`, which x-data-spreadsheet installs through `opencollective`, are held at fixed
+    versions. They were never part of the .mpk.
+
 ## 2.0.0 - 2026-12-02
 
 Requires Mendix 11 (Pluggable Widgets Tools 11, React 19).

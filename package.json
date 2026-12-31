@@ -1,7 +1,7 @@
 {
     "name": "xspreadsheet",
     "widgetName": "XSpreadsheet",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "A web-based JavaScript spreadsheet (https://github.com/myliang/x-spreadsheet).",
     "copyright": "© Stoneworx 2026",
     "author": "Stoneworx",
@@ -26,11 +26,11 @@
         "release": "pluggable-widgets-tools release:web"
     },
     "devDependencies": {
-        "@mendix/pluggable-widgets-tools": "^11.15.0",
+        "@mendix/pluggable-widgets-tools": "~11.15.0",
         "jest-canvas-mock": "^2.5.8"
     },
     "dependencies": {
-        "chart.js": "^4.6.1",
+        "chart.js": "^4.6.4",
         "classnames": "^2.5.1",
         "fast-formula-parser": "^1.0.19",
         "x-data-spreadsheet": "1.1.9",
@@ -46,6 +46,32 @@
         "react": "19.0.0",
         "react-dom": "19.0.0",
         "@types/react": "19.0.0",
-        "@types/react-dom": "19.0.0"
+        "@types/react-dom": "19.0.0",
+        "opencollective": {
+            "minimist": "^1.2.8",
+            "node-fetch": "^2.7.0"
+        },
+        "external-editor": {
+            "tmp": "^0.2.7"
+        },
+        "css-select": "^7.0.0",
+        "parse5": "^8.1.1",
+        "test-exclude": {
+            ".": "^7.0.2",
+            "glob": "^15.0.14",
+            "minimatch": "^11.0.8"
+        },
+        "@jest/reporters": {
+            "glob": "^15.0.14"
+        },
+        "@typescript-eslint/typescript-estree": {
+            "minimatch": "^11.0.8"
+        },
+        "jest-config": {
+            "glob": "^15.0.14"
+        },
+        "jest-runtime": {
+            "glob": "^15.0.14"
+        }
     }
 }
